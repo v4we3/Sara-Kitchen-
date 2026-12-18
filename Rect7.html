@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sara</title>
+<style>
+input {
+  width: 80%;
+  max-width: 400px;
+  padding: 16px;
+  font-size: 18px;
+  border-radius: 12px;
+  border: none;
+}
+.hero {
+  width: 90%;
+  max-width: 400px;
+  border-radius: 16px;
+  margin: 12px 0;
+}
+body {
+  background: #111;
+  color: white;
+  font-family: Arial;
+  text-align: center;
+}
+.card {
+  background: silver;
+  color: black;
+  border-radius: 16px;
+  padding: 16px;
+  margin: 12px;
+}
+button {
+  background: blue;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 10px;
+}
+</style>
+<script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+<script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body>
+<div id="root"></div>
+
+<script type="text/babel">
+function ServiceCard(props) {
+  return (
+    <div className="card">
+      <h2>{props.name}</h2>
+      <p>${props.price}</p>
+      <button onClick={props.onOrder}>Order</button>
+    </div>
+  );
+}
+
+function App() {
+  const [count, setCount] = React.useState(0);
+  const [total, setTotal] = React.useState(0);
+  const [name, setName] = React.useState("");
+  const [message, setMessage] = React.useState("");
+
+  const services = [
+    { name: "Injera Platter", price: 18 },
+{ name: "Tibs", price: 20 },
+{ name: "Coffee", price: 5 }
+  ];
+
+  function order(service) {
+    setCount(count + 1);
+    setTotal(total + service.price);
+    setMessage("Ordered " + service.name + " $" + service.price);
+  }
+
+  function reset() {
+    setCount(0);
+    setTotal(0);
+    setMessage("");
+  }
+
+  return (
+    <div>
+      <h1>SARA kitchen</h1>
+      <img className="hero" src="IMG_1985.jpg" alt="Gediyon" />
+      <p>Fresh Ethiopian food in Mount Rainier.</p>
+      {services.map(service => (
+        <ServiceCard
+          key={service.name}
+          name={service.name}
+          price={service.price}
+          onOrder={() => order(service)}
+        />
+      ))}
+      <input value={name} onChange={(event) => setName(event.target.value)} placeholder="Your name" />
+      <h2>{name == "" ? "Please write your name" : "Hello " + name}</h2>
+      <h2>{message}</h2>
+      <h2>Count {count}</h2>
+      <h2>Total ${total}</h2>
+      <button onClick={reset}>Reset</button>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+</body>
+</html>
